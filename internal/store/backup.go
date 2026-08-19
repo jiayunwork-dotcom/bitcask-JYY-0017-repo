@@ -26,7 +26,9 @@ func (s *Store) Backup(w io.Writer) error {
 	}
 
 	gw := gzip.NewWriter(w)
+	defer gw.Close()
 	tw := tar.NewWriter(gw)
+	defer tw.Close()
 
 	for id, seg := range s.segments {
 		if err := addFileToTar(tw, seg.Path(), log.SegmentName(id)); err != nil {
